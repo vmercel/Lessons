@@ -19,7 +19,10 @@ In production, replace MemorySaver with PostgresSaver and
 InMemoryStore with PostgresStore.
 """
 
-from __future__ import annotations
+# No `from __future__ import annotations` here: AgentState is defined inside
+# run_with_langgraph() and references the locally imported add_messages
+# reducer. With postponed annotations, LangGraph resolves the state hints in
+# module globals, where add_messages does not exist, and raises NameError.
 
 from datetime import datetime, timezone
 from typing import Annotated, TypedDict
